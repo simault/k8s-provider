@@ -2,12 +2,12 @@
 
 Delivers secrets from Simault to Kubernetes workloads, in one of three ways: as a provider for the Secrets Store CSI Driver, as a sidecar that keeps files up to date, or as a webhook for the External Secrets Operator.
 
-**Image:** `ghcr.io/simault/k8s-provider:1.0.2` for linux/amd64 and linux/arm64. It runs as a non-root user and has no shell.
+**Image:** `ghcr.io/simault/k8s-provider:1.1.0` for linux/amd64 and linux/arm64. It runs as a non-root user and has no shell.
 
 ## Use it
 
 ```bash
-docker run --rm ghcr.io/simault/k8s-provider:1.0.2 --help
+docker run --rm ghcr.io/simault/k8s-provider:1.1.0 --help
 ```
 
 | Mode | What it does |
@@ -23,7 +23,7 @@ It needs a Simault server. Start one with the [quickstart](https://github.com/si
 You need [cosign](https://github.com/sigstore/cosign) 3 or later.
 
 ```bash
-cosign verify ghcr.io/simault/k8s-provider:1.0.2 \
+cosign verify ghcr.io/simault/k8s-provider:1.1.0 \
   --certificate-identity-regexp='^https://github.com/simault/releases/.github/workflows/publish-image.yml@' \
   --certificate-oidc-issuer='https://token.actions.githubusercontent.com'
 ```
@@ -33,7 +33,7 @@ cosign verify ghcr.io/simault/k8s-provider:1.0.2 \
 Each [release](https://github.com/simault/k8s-provider/releases) has the same image as a file:
 
 ```bash
-skopeo copy --all oci-archive:simault-k8s-provider-1.0.2-image.oci.tar docker://registry.example.com/simault/k8s-provider:1.0.2
+skopeo copy --all oci-archive:simault-k8s-provider-1.1.0-image.oci.tar docker://registry.example.com/simault/k8s-provider:1.1.0
 ```
 
 ## About this repository
